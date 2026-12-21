@@ -1,0 +1,162 @@
+CASE STUDY
+DISTRICT-LEVEL NEWS ANALYSIS AND WORD CLOUD GENERATION
+A Case Study of Rohtak, Haryana
+
+1. INTRODUCTION
+
+In the digital era, a large amount of information is published daily through online newspapers and news portals. Analysing this information manually can be time-consuming. Natural Language Processing (NLP) and text mining techniques provide an efficient way to extract meaningful information and identify frequently discussed topics from news content.
+
+This case study focuses on analysing online news related to Rohtak district, Haryana, using Python. The project collects news headlines and selected text from different online news platforms, processes the collected information and identifies frequently occurring words and phrases. A Word Cloud is generated to present the results visually.
+
+2. PROBLEM STATEMENT
+
+Online news platforms publish information about various subjects, including politics, education, crime, sports, public administration and social issues. Identifying the most frequently discussed subjects across multiple news platforms requires considerable manual effort.
+
+The objective of this project is to develop an automated system that collects online news content related to Rohtak district and performs text analysis to identify important keywords and frequently occurring phrases.
+
+3. OBJECTIVES OF THE STUDY
+
+1. To collect news-related information about Rohtak district from multiple online news websites.
+2. To extract headlines and relevant paragraphs from news pages.
+3. To clean and preprocess the collected text using NLP techniques.
+4. To remove common and irrelevant words (stopwords).
+5. To identify frequently occurring words using word frequency analysis.
+6. To identify commonly occurring three-word phrases (trigrams).
+7. To generate a Word Cloud for visual representation of the analysed news content.
+
+4. TOOLS AND TECHNOLOGIES USED
+
+- Python: Programming language.
+- Jupyter Notebook: Development environment.
+- Requests: Fetching online web pages.
+- BeautifulSoup: Extracting text from HTML pages.
+- NLTK: Natural Language Processing.
+- Matplotlib: Data visualization.
+- WordCloud: Generating Word Cloud.
+- Collections (Counter): Word frequency calculation.
+- Regular Expressions: Text cleaning.
+
+5. DATA COLLECTION
+
+The project identifies five online news sources covering Rohtak district:
+
+1. Times of India
+2. The Indian Express
+3. Hindustan Times
+4. ThePrint
+5. Dainik Jagran
+
+The Python Requests library is used to retrieve website content. BeautifulSoup is then used to extract text from HTML elements such as headings (H1, H2 and H3) and paragraphs (P).
+
+The script collects a maximum of 25 eligible text elements from each website.
+
+6. DATA PREPROCESSING
+
+After collecting the news content, several preprocessing steps are performed:
+
+- Lowercase Conversion: All text is converted into lowercase so words with different capitalization are treated as identical.
+- Removal of Special Characters: Regular expressions remove numbers, punctuation marks and special characters.
+- Tokenization: The NLTK word tokenizer divides the text into individual words called tokens.
+- Stopword Removal: Common English words such as 'the', 'is', 'and' and 'of' are removed. Custom stopwords such as 'Rohtak', 'Haryana' and 'News' are also removed.
+- Filtering: Words containing fewer than three characters are excluded.
+
+7. DATA ANALYSIS TECHNIQUES
+
+A. Word Frequency Analysis
+
+The Counter function from Python's Collections module calculates the frequency of each word in the cleaned text. The 15 most frequently occurring words are displayed to identify important subjects appearing in the collected news content.
+
+B. Trigram Analysis
+
+The NLTK ngrams function identifies sequences of three consecutive words. Trigram analysis helps identify frequently occurring phrases and provides additional context beyond individual word frequencies.
+
+8. RESULTS AND FINDINGS
+
+The executed notebook produced the following results:
+
+Total cleaned tokens: 422
+
+Top 15 Frequently Occurring Words:
+
+Word - Frequency
+Police - 4
+December - 4
+Dhaba - 4
+Old - 4
+Malik - 3
+Allegedly - 3
+India - 3
+Killings - 3
+Suspect - 3
+Dead - 3
+Killed - 3
+Parents - 3
+Family - 3
+Hooda - 3
+Sajjan - 3
+
+Trigram Analysis:
+
+The most frequently occurring three-word phrase was:
+- Hooda regrets Sajjan - 2 occurrences.
+
+Other identified phrases included:
+- Across countries days
+- Countries days police
+- Days police tracked
+- Police tracked shootout
+- Tracked shootout accused
+- Shootout accused December
+- Accused December Jhanvi Malik allegedly
+- Jhanvi Malik allegedly
+
+These results demonstrate how text mining can identify recurring words and phrases in district-level news content.
+
+9. WORD CLOUD VISUALIZATION
+
+A Word Cloud is generated using the WordCloud Python library. The visualization represents frequently occurring words in different font sizes. Words with higher frequencies appear more prominently than words with lower frequencies.
+
+The generated visualization is saved as:
+rohtak_news_wordcloud.png
+
+If the WordCloud library is unavailable, the project provides an alternative visualization using Matplotlib bar charts.
+
+10. CHALLENGES AND LIMITATIONS
+
+1. Some news websites may restrict automated access to their pages.
+2. The Times of India website returned an HTTP 403 Forbidden response during execution.
+3. ThePrint provided very limited eligible text.
+4. Website structures may change, affecting the extraction process.
+5. The analysis was based on a relatively small cleaned text corpus of 422 tokens.
+6. Word frequency alone cannot determine the actual meaning, sentiment or importance of a news article.
+7. Trigram analysis identifies consecutive word combinations but does not independently establish their semantic significance.
+
+Therefore, the results should be considered an exploratory analysis of the collected content rather than a complete representation of all news coverage in Rohtak district.
+
+11. APPLICATIONS OF THE PROJECT
+
+- District Administration: Identifying frequently discussed local issues in online news.
+- Media Monitoring: Tracking recurring topics across different news platforms.
+- Public Awareness: Understanding subjects receiving attention in local media.
+- Research and Education: Demonstrating practical applications of Python and NLP.
+- Decision Support: Providing preliminary insights into issues that may require further investigation.
+
+12. FUTURE SCOPE
+
+1. Sentiment analysis to identify positive, negative and neutral news coverage.
+2. Topic modelling to classify news into categories such as crime, education, politics, sports and administration.
+3. Hindi language processing for analysing regional-language news.
+4. Automated daily or weekly news collection.
+5. Database integration to maintain historical news records.
+6. Interactive dashboards for displaying word frequencies and trends over time.
+7. Improved web extraction using RSS feeds and official news APIs where available.
+
+13. CONCLUSION
+
+The project demonstrates the practical application of Python-based Natural Language Processing and text mining for analysing district-level online news.
+
+By combining web scraping, text preprocessing, word frequency analysis, trigram extraction and Word Cloud visualization, the system provides a simple method for identifying frequently occurring topics in news content related to Rohtak district.
+
+The study highlights how automated text analysis can reduce manual effort and support media monitoring and exploratory research. With additional data sources and advanced NLP techniques, the system can be further developed into a comprehensive district-level news monitoring and analysis platform.
+
+

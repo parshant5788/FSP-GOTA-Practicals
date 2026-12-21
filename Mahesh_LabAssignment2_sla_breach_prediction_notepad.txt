@@ -1,0 +1,44 @@
+=== CASE STUDY NOTES: SLA BREACH PREDICTION ===
+Date: December 21, 2026
+Models Compared: Decision Tree vs. Logistic Regression
+
+--------------------------------------------------
+1. DATASET OVERVIEW
+--------------------------------------------------
+- Total Rows: 500 tickets (Test Split: n = 100)
+- Columns: ticket_id, department, priority, days_pending, inter_dept_hops, sla_breached
+- Target (sla_breached):
+    * 1 (Breached):     271 (54.2%)
+    * 0 (Not Breached): 229 (45.8%)
+- Key Numeric Features:
+    * days_pending:    mean 9.2 | median 9.0 | IQR 4.0-14.0 | range 0-19
+    * inter_dept_hops: mean 3.0 | median 3.0 | IQR 1.0-5.0  | range 0-6
+- Strongest Initial Signal: Decision Tree root split at days_pending <= 8.50
+
+--------------------------------------------------
+2. MODEL PERFORMANCE (TEST SET, n = 100)
+--------------------------------------------------
+Metric                  | Decision Tree | Logistic Reg. | Winner
+------------------------|---------------|---------------|-------------------
+Accuracy                | 0.730         | 0.750         | Logistic Reg.
+Macro F1                | 0.730         | 0.749         | Logistic Reg.
+Weighted F1             | 0.730         | 0.750         | Logistic Reg.
+Breach (1) Precision    | 0.800         | 0.774         | Decision Tree
+Breach (1) Recall       | 0.667         | 0.759         | Logistic Reg.
+Breach (1) F1           | 0.727         | 0.766         | Logistic Reg.
+No-Breach (0) Precision | 0.673         | 0.723         | Logistic Reg.
+No-Breach (0) Recall    | 0.804         | 0.739         | Decision Tree
+No-Breach (0) F1        | 0.733         | 0.731         | Decision Tree
+
+Confusion Matrices:
+- Decision Tree:       [[37, 9], [18, 36]]  (18 missed breaches, 9 false alarms)
+- Logistic Regression: [[34, 12], [13, 41]] (13 missed breaches, 12 false alarms)
+
+--------------------------------------------------
+3. KEY TAKEAWAYS
+--------------------------------------------------
+- Logistic Regression is the better overall model: catches 41 of 54 actual
+  breaches (75.9% recall) vs. 36 of 54 (66.7%) for Decision Tree.
+- Decision Tree is slightly more conservative (80.0% precision on breaches)
+  and easy to explain, but misses 5 more SLA breaches.
+

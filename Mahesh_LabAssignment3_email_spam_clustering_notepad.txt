@@ -1,0 +1,54 @@
+CASE STUDY: UNSUPERVISED CLUSTERING (K-MEANS) FOR EMAIL SPAM ANALYSIS
+====================================================================
+
+DATASET OVERVIEW
+----------------
+Source: spambase.csv (synthetic fallback)
+Size: 1,500 records x 7 columns (6 numeric features + spam label)
+Note: Because this run used a synthetic fallback, cluster boundaries and
+spam rates reflect simulated distributions rather than the original UCI
+Spambase dataset.
+
+FEATURE DISTRIBUTION SUMMARY (n = 1,500)
+----------------------------------------
+All features are right-skewed (mean > median), driven by a subset of
+emails with heavy keyword stuffing, exclamation marks, or long caps runs.
+
+Feature                      Mean    Std     Median   IQR (25%-75%)   Max
+word_freq_free               0.62    1.01    0.18     0.06 - 0.61     7.85
+word_freq_money              0.44    0.72    0.12     0.04 - 0.50     6.93
+word_freq_meeting            0.33    0.39    0.19     0.06 - 0.47     2.89
+word_freq_business           0.41    0.40    0.29     0.13 - 0.55     3.23
+char_freq_!                  0.66    1.14    0.18     0.06 - 0.69     9.92
+capital_run_length_average   5.89    7.62    3.32     1.67 - 6.09    53.37
+
+MODEL SELECTION
+---------------
+- k = 3 Silhouette Score: 0.4360 (Selected)
+- k = 2 Silhouette Score: 0.3722
+- Difference: +0.0637 improvement with k = 3
+
+CLUSTER PROFILES (k = 3)
+------------------------
+1. Cluster 0: Normal Office Communication
+   - Size: 960 emails (64.0%)
+   - Actual Spam Rate: 5.62%
+   - Key Signals: Highest 'meeting' freq (0.48); low 'free' (0.18),
+     'money' (0.10), '!' (0.16), and caps run avg (2.81).
+   - Action: Route to primary inbox with lightweight checks.
+
+2. Cluster 1: Urgent / Aggressive Emails
+   - Size: 201 emails (13.4%)
+   - Actual Spam Rate: 71.64%
+   - Key Signals: Extreme '!' freq (2.91) and caps run avg (21.23);
+     moderate 'money' (0.45) and 'free' (0.26).
+   - Action: Hold for secondary sender/DMARC/link inspection to avoid
+     blocking legitimate urgent mail (~28.4%).
+
+3. Cluster 2: Promotional / Spam Blasts
+   - Size: 339 emails (22.6%)
+   - Actual Spam Rate: 87.61%
+   - Key Signals: Highest 'free' (2.08), 'money' (1.38), and 'business'
+     (0.68); moderate '!' (0.73) and caps run avg (5.52).
+   - Action: Auto-quarantine or route directly to junk/spam folder.
+
